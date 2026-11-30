@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\User;
 
 class DriveSchoolController extends Controller
 {
@@ -15,34 +16,8 @@ class DriveSchoolController extends Controller
             ['letter' => 'D', 'title' => 'Автобусы', 'desc' => 'Категория D, DE', 'slug' => 'd'],
         ];
 
-        $instructors = [
-            [
-                'name' => 'Иванов Иван', 
-                'exp' => 'Стаж 10 лет', 
-                'rating' => 5,
-                'car_img' => 'images/car1.jpg' // Путь к фото авто
-            ],
-            [
-                'name' => 'Петров Петр', 
-                'exp' => 'Стаж 7 лет', 
-                'rating' => 4,
-                'car_img' => 'images/car2.jpg'
-            ],
-            [
-                'name' => 'Сидоров Сидор', 
-                'exp' => 'Стаж 12 лет', 
-                'rating' => 5,
-                'car_img' => 'images/car3.jpg'
-            ],
-            [
-                'name' => 'Смирнов Алексей', 
-                'exp' => 'Стаж 5 лет', 
-                'rating' => 5,
-                'car_img' => 'images/car4.jpg'
-            ],
-        ];
-
-
+        // Берем инструкторов из БД!
+        $instructors = User::where('role', 'instructor')->get();
 
         return view('drive-school', compact('categories', 'instructors'));
     }
