@@ -14,6 +14,7 @@ use App\Http\Controllers\PageController;
 
 Route::get('/about', [PageController::class, 'about'])->name('about');
 Route::get('/navigation-help', [PageController::class, 'navigationHelp'])->name('navigation.help');
+Route::get('/instructor/{id}', [PageController::class, 'instructorDetails'])->name('instructor.details');
 
 // Авторизация
 Route::get('register', [NewAuthController::class, 'showRegistrationForm'])->name('register');

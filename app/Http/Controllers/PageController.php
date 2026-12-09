@@ -7,16 +7,18 @@ use App\Models\User;
 
 class PageController extends Controller
 {
+    // Страница О нас
     public function about()
     {
-        // Берем инструкторов из базы, чтобы вывести их на странице "О нас"
+        // Берем инструкторов из базы, чтобы вывести их на странице
         $instructors = User::where('role', 'instructor')->get();
         return view('about', compact('instructors'));
     }
 
+    // Страница помощь в навигации
     public function navigationHelp()
     {
-        // Массив разделов для страницы "Помощь в навигации"
+        // Массив разделов для страницы
         $sections = [
             [
                 'title' => 'Как записаться на обучение',
@@ -41,5 +43,14 @@ class PageController extends Controller
         ];
 
         return view('navigation-help', compact('sections'));
+    }
+
+    // Страница Подробнее об инструкторе
+    public function instructorDetails($id)
+    {
+        // Ищем инструктора по ID
+        $instructor = User::where('role', 'instructor')->findOrFail($id);
+        
+        return view('instructor-details', compact('instructor'));
     }
 }

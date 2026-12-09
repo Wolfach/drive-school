@@ -44,6 +44,7 @@ class AdminController extends Controller
             'password' => 'required|min:6',
             'category' => 'required|string|in:A,B,C,D',
             'car_img' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'description' => 'nullable|string', 
         ], [
             'email.unique' => 'Этот email уже занят другим пользователем.',
             'car_img.image' => 'Файл должен быть изображением.',
@@ -64,6 +65,7 @@ class AdminController extends Controller
             'role' => 'instructor',
             'category' => $request->category,
             'car_img' => $carImgPath,
+            'description' => $request->description,
         ]);
 
         return back()->with('success', 'Инструктор успешно добавлен!');

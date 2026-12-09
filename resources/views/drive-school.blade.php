@@ -99,7 +99,9 @@
                         <div class="rating">★★★★★</div>
                         
                         <div style="display: flex; flex-direction: column; gap: 8px; margin-top: auto; width: 100%;">
-                            <button class="more-btn">Подробнее</button>
+                            <a href="{{ route('instructor.details', $instructor->id) }}" class="more-btn" style="display: block; text-align: center; text-decoration: none; padding: 8px 20px; box-sizing: border-box;">
+    Подробнее
+</a>
                             
                             @auth
                                 <!-- Передаем РЕАЛЬНЫЙ ID из БД -->
